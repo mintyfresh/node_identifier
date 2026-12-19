@@ -104,8 +104,8 @@ UUIDs are encoded as their 16 bytes (16-22 characters), and integers as numbers 
 so the two are told apart by their length.
 
 Encoding is done by a native extension (`NodeIdentifier::Base58`), which is 20-50x faster than the `base58` gem.
-Gems are precompiled for Linux (x86_64 and aarch64, glibc and musl) and macOS (x86_64 and arm64),
-so installing them doesn't require Rust.
+Gems are precompiled for Linux (x86_64 and aarch64, glibc and musl), macOS (x86_64 and arm64),
+and Windows (x64 and arm64), so installing them doesn't require Rust.
 
 #### Custom Encoders
 

@@ -30,6 +30,8 @@ jobs:
     strategy:
       matrix:
         ruby:
+          - '3.3.13'
+          - '3.4.12'
           - '4.0.10'
 
     steps:
