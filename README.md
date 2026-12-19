@@ -13,7 +13,7 @@ NodeIdentifier.find('user_cgE8xTrLZRMjUnFUM5X81') # => #<User id: "0192d4a8-7c3e
 Add this line to your application's Gemfile:
 
 ```ruby
-gem 'node_identifier', github: 'mintyfresh/node_identifier'
+gem 'node_identifier'
 ```
 
 And then execute:
