@@ -22,7 +22,8 @@ And then execute:
 $ bundle
 ```
 
-Building from source requires a Rust toolchain (see [Development](#development)).
+Precompiled gems are published for common platforms (see [`NodeIdentifier::DefaultIDEncoder`](#nodeidentifierdefaultidencoder)).
+Other platforms build the native extension from source, which requires a Rust toolchain (see [Development](#development)).
 
 ## Usage
 
@@ -102,8 +103,9 @@ joining the columns of composite primary keys with `_`.
 UUIDs are encoded as their 16 bytes (16-22 characters), and integers as numbers (1-11 characters),
 so the two are told apart by their length.
 
-Encoding is done by a native extension, which is 15-50x faster than the `base58` gem.
-If the extension isn't available, `NodeIdentifier::Base58` is used instead (a pure-Ruby implementation).
+Encoding is done by a native extension (`NodeIdentifier::Base58`), which is 20-50x faster than the `base58` gem.
+Gems are precompiled for Linux (x86_64 and aarch64, glibc and musl), macOS (x86_64 and arm64),
+and Windows (x64 and arm64), so installing them doesn't require Rust.
 
 #### Custom Encoders
 
@@ -145,7 +147,7 @@ $ cargo test
 $ bin/rubocop
 ```
 
-To compare the Base58 codecs:
+To compare the native Base58 codec with the `base58` gem:
 
 ```bash
 $ bundle exec ruby bench/base58.rb

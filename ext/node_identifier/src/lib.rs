@@ -157,7 +157,11 @@ fn decode_integer(input: String) -> Option<u64> {
 
 #[magnus::init]
 fn init(ruby: &Ruby) -> Result<(), Error> {
-    let module = ruby.define_module("NodeIdentifier")?.define_module("NativeBase58")?;
+    let module = ruby.define_module("NodeIdentifier")?.define_module("Base58")?;
+    module.const_set("MIN_UUID_LENGTH", MIN_UUID_LENGTH)?;
+    module.const_set("MAX_UUID_LENGTH", MAX_UUID_LENGTH)?;
+    module.const_set("MAX_INTEGER_LENGTH", MAX_INTEGER_LENGTH)?;
+    module.const_set("MAX_INTEGER", u64::MAX)?;
     module.define_singleton_method("encode_uuid", function!(encode_uuid, 1))?;
     module.define_singleton_method("decode_uuid", function!(decode_uuid, 1))?;
     module.define_singleton_method("encode_integer", function!(encode_integer, 1))?;

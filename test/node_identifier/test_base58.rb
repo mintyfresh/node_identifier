@@ -3,9 +3,9 @@
 require 'test_helper'
 require 'base58'
 
-# Runs against both the pure-Ruby and native codecs, and checks they're compatible with the `base58` gem
-# (which the original implementation used), so that existing identifiers keep working.
-module Base58Tests
+# Checks compatibility with the `base58` gem (which the original implementation used),
+# so that existing identifiers keep working.
+class TestBase58 < Minitest::Test
   UUIDS = %w[
     00000000-0000-0000-0000-000000000000
     00000000-0000-0000-0000-000000000001
@@ -16,6 +16,8 @@ module Base58Tests
   ].freeze
 
   INTEGERS = [0, 1, 57, 58, 1_000_000, (2**63) - 1, (2**64) - 1].freeze
+
+  def codec = NodeIdentifier::Base58
 
   def test_encode_uuid_matches_the_base58_gem
     (UUIDS + Array.new(100) { SecureRandom.uuid }).each do |uuid|
@@ -79,20 +81,4 @@ module Base58Tests
     assert_equal 16, codec.encode_uuid(UUIDS.first).length
     assert_equal 11, codec.encode_integer((2**64) - 1).length
   end
-end
-
-class TestBase58 < Minitest::Test
-  include Base58Tests
-
-  def codec = NodeIdentifier::Base58
-end
-
-class TestNativeBase58 < Minitest::Test
-  include Base58Tests
-
-  def setup
-    skip 'Native extension is not compiled' unless defined?(NodeIdentifier::NativeBase58)
-  end
-
-  def codec = NodeIdentifier::NativeBase58
 end

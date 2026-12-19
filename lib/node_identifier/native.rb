@@ -5,9 +5,5 @@
 begin
   require "node_identifier/#{RUBY_VERSION[/\A\d+\.\d+/]}/node_identifier"
 rescue LoadError
-  begin
-    require 'node_identifier/node_identifier'
-  rescue LoadError
-    # Without the extension, `NodeIdentifier::DefaultIDEncoder` falls back to `NodeIdentifier::Base58`.
-  end
+  require 'node_identifier/node_identifier'
 end

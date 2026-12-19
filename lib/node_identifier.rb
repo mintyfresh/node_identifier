@@ -6,7 +6,6 @@ require 'node_identifier/native'
 require 'node_identifier/version'
 
 module NodeIdentifier
-  autoload :Base58, 'node_identifier/base58'
   autoload :DefaultIDEncoder, 'node_identifier/default_id_encoder'
   autoload :DefaultTypeEncoder, 'node_identifier/default_type_encoder'
   autoload :IDEncoder, 'node_identifier/id_encoder'

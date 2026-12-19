@@ -157,10 +157,8 @@ class TestNodeIdentifier < Minitest::Test
   end
 
   def test_methods_have_signatures
-    [NodeIdentifier, NodeIdentifier::Base58].each do |mod|
-      mod.singleton_methods(false).each do |name|
-        assert T::Utils.signature_for_method(mod.method(name)), "#{mod}.#{name} has no signature"
-      end
+    NodeIdentifier.singleton_methods(false).each do |name|
+      assert T::Utils.signature_for_method(NodeIdentifier.method(name)), "NodeIdentifier.#{name} has no signature"
     end
 
     [

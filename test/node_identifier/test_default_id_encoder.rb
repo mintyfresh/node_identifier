@@ -40,14 +40,4 @@ class TestDefaultIDEncoder < Minitest::Test
       assert_nil @encoder.decode(encoded_id), encoded_id.inspect
     end
   end
-
-  def test_pure_ruby_and_native_codecs_are_interchangeable
-    skip 'Native extension is not compiled' unless defined?(NodeIdentifier::NativeBase58)
-
-    ruby = NodeIdentifier::DefaultIDEncoder.new(base58: NodeIdentifier::Base58)
-    native = NodeIdentifier::DefaultIDEncoder.new(base58: NodeIdentifier::NativeBase58)
-
-    assert_equal ruby.encode([UUID, 58]), native.encode([UUID, 58])
-    assert_equal ruby.decode('cgE8xTrLZRMjUnFUM5X81_21'), native.decode('cgE8xTrLZRMjUnFUM5X81_21')
-  end
 end
