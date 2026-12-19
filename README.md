@@ -147,12 +147,6 @@ $ cargo test
 $ bin/rubocop
 ```
 
-To compare the native Base58 codec with the `base58` gem:
-
-```bash
-$ bundle exec ruby bench/base58.rb
-```
-
 ## License
 
 The gem is available as open source under the terms of the [MIT License](https://opensource.org/licenses/MIT).
