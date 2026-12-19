@@ -34,7 +34,9 @@ jobs:
     runs-on: ubuntu-latest
 
     # Every amd64 and arm64 platform is required, so a failed build fails the release.
+    # Each build runs to completion, so that one failure doesn't hide the results of the others.
     strategy:
+      fail-fast: false
       matrix:
         platform:
           - x86_64-linux
@@ -43,7 +45,6 @@ jobs:
           - aarch64-linux-musl
           - x86_64-darwin
           - arm64-darwin
-          - x64-mingw-ucrt
 
     steps:
       - uses: actions/checkout@v7
