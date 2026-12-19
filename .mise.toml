@@ -1,0 +1,6 @@
+[tools]
+ruby = "latest"
+rust = "latest"
+
+[env]
+RUBY_CONFIGURE_OPTS = "--enable-yjit"
