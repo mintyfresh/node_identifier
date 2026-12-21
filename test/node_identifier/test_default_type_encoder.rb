@@ -41,4 +41,43 @@ class TestDefaultTypeEncoder < Minitest::Test
     assert_nil @encoder.decode('active-record.base')
     assert_nil @encoder.decode('unknown')
   end
+
+  def test_encode_caches_encoded_types
+    assert_same @encoder.encode(User), @encoder.encode(User)
+    assert_predicate @encoder.encode(User), :frozen?
+  end
+
+  def test_decode_repeatedly
+    2.times { assert_equal Admin::AuditLog, @encoder.decode('admin.audit-log') }
+  end
+
+  def test_decode_after_class_is_reloaded
+    original = define_model
+
+    assert_equal original, @encoder.decode('reloadable')
+
+    Object.send(:remove_const, :Reloadable)
+
+    assert_nil @encoder.decode('reloadable')
+
+    reloaded = define_model
+
+    refute_same original, reloaded
+    assert_same reloaded, @encoder.decode('reloadable')
+    assert_equal 'reloadable', @encoder.encode(reloaded)
+  ensure
+    Object.send(:remove_const, :Reloadable) if Object.const_defined?(:Reloadable)
+  end
+
+  def test_decode_only_caches_valid_types
+    %w[user unknown string admin-account User].each { |encoded_type| @encoder.decode(encoded_type) }
+
+    assert_equal %w[user], @encoder.instance_variable_get(:@class_names).keys
+  end
+
+private
+
+  def define_model
+    Object.const_set(:Reloadable, Class.new(ApplicationRecord))
+  end
 end

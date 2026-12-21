@@ -1,5 +1,7 @@
 ## [Unreleased]
 
+- Cache encoded types in `NodeIdentifier::DefaultTypeEncoder` (which now returns frozen strings)
+
 ## [0.1.0] - 2026-12-19
 
 - Initial release
